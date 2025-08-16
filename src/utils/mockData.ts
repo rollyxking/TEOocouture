@@ -7,10 +7,12 @@ export const mockProducts: Product[] = [
     price: 15000,
     originalPrice: 20000,
     image:
-      "https://i.pinimg.com/1200x/33/f8/da/33f8da6a8e745431fe3950652d20a5b6.jpg",
+      "https://i.pinimg.com/736x/d4/39/b1/d439b17b6f4f79871437a3897a802b68.jpg",
     images: [
-      "https://i.pinimg.com/1200x/33/f8/da/33f8da6a8e745431fe3950652d20a5b6.jpg",
-      "https://i.pinimg.com/736x/99/b9/bd/99b9bd3140c97c06d3d979b289d02999.jpg",
+      "https://i.pinimg.com/736x/d4/39/b1/d439b17b6f4f79871437a3897a802b68.jpg",
+      "https://i.pinimg.com/1200x/b2/29/3b/b2293b1ff99cb497e5b114f127761fee.jpg",
+      "https://i.pinimg.com/1200x/6c/2d/40/6c2d40db6e70ffea3f4bbdad987aafb8.jpg",
+      "https://i.pinimg.com/736x/67/52/6e/67526ef9d2e9e2a0d5f1d9086f3ffcec.jpg",
     ],
     category: "Ready-to-Wear",
     description:

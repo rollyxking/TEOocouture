@@ -2,6 +2,7 @@ import React from 'react';
 import { Search, ShoppingBag, Menu, X, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from '../store/useStore';
+import { useNavigate } from 'react-router-dom'; // ✅ add this
 
 const Navbar = () => {
   const {
@@ -17,6 +18,7 @@ const Navbar = () => {
     setSearchQuery,
   } = useStore();
 
+  const navigate = useNavigate(); // ✅ initialize navigation
   const cartItemsCount = getCartItemsCount();
 
   const navItems = [{ name: 'Ready-to-Wear', value: 'Ready-to-Wear' }];
@@ -31,8 +33,7 @@ const Navbar = () => {
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const query = e.target.value;
-    setSearchQuery(query);
+    setSearchQuery(e.target.value);
   };
 
   const handleSearch = (e: React.FormEvent) => {
@@ -141,6 +142,16 @@ const Navbar = () => {
               )}
             </motion.button>
 
+            {/* Get Started Button */}
+            <motion.button
+              onClick={() => navigate('/SignUP')} // ✅ navigate instead of scroll
+              className="hidden md:block px-4 py-2 rounded-lg text-sm font-semibold bg-[#364C3D] text-white dark:bg-[#E6BFCB] dark:text-[#364C3D] hover:bg-[#9FAF8A] dark:hover:bg-[#2F4033] transition-all duration-300 ease-in-out shadow-md"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Get Started
+            </motion.button>
+
             {/* Mobile menu */}
             <motion.button
               onClick={() => setMobileMenuOpen(!isMobileMenuOpen)}
@@ -200,6 +211,15 @@ const Navbar = () => {
                   whileTap={{ scale: 0.95 }}
                 >
                   About
+                </motion.button>
+
+                {/* Mobile Get Started */}
+                <motion.button
+                  onClick={() => navigate('/SignUP')} // ✅ mobile also navigates
+                  className="w-full text-left px-4 py-3 rounded-lg text-base font-semibold bg-[#364C3D] text-white dark:bg-[#E6BFCB] dark:text-[#364C3D] hover:bg-[#9FAF8A] dark:hover:bg-[#2F4033] transition-all duration-300 ease-in-out shadow-md"
+                  whileTap={{ scale: 0.95 }}
+                >
+                  Get Started
                 </motion.button>
               </div>
             </div>

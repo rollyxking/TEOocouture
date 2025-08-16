@@ -51,7 +51,7 @@ const Index = () => {
               {
                 icon: "🇳🇬",
                 title: "Authentic Nigerian",
-                description: "Genuine traditional designs crafted by skilled local artisans with years of experience",
+                description: "Genuine designs crafted by skilled local artisans with years of experience",
               },
               {
                 icon: "✨",
@@ -61,7 +61,7 @@ const Index = () => {
               {
                 icon: "🚚",
                 title: "Fast Delivery",
-                description: "Quick and reliable shipping across Nigeria with careful packaging and tracking",
+                description: "Quick and reliable shipping across nation wild with careful packaging and tracking",
               },
             ].map((feature, index) => (
               <motion.div
