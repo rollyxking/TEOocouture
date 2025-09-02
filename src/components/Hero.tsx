@@ -2,13 +2,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Star } from 'lucide-react';
 import { Button } from './ui/button';
+import { useNavigate } from 'react-router-dom';
 
 const Hero = () => {
-  const scrollToProducts = () => {
-    const productsSection = document.querySelector('#products-section');
-    if (productsSection) {
-      productsSection.scrollIntoView({ behavior: 'smooth' });
-    }
+  const navigate = useNavigate();
+
+  const handleShopNow = () => {
+    navigate('/signup'); // Navigate to SignUp page
   };
 
   const scrollToAbout = () => {
@@ -48,7 +48,7 @@ const Hero = () => {
             transition={{ delay: 0.2, duration: 0.5 }}
             className="flex items-center justify-center mb-8"
           >
-            <div className="flex items-center bg-[#E4C8C4]/90 px-6 py-3 rounded-full">
+            <div className="flex items-center bg-[#D9CBBF]/90 px-6 py-3 rounded-full">
               <Star className="h-5 w-5 text-[#445744] mr-2" />
               <span className="text-sm font-semibold text-[#445744]">
                 #1 Authentic Teocuture Fashion
@@ -87,7 +87,7 @@ const Hero = () => {
             className="flex flex-col sm:flex-row gap-6 justify-center items-center"
           >
             <Button
-              onClick={scrollToProducts}
+              onClick={handleShopNow}
               size="lg"
               className="bg-[#445744] hover:bg-[#364632] text-white px-8 py-4 text-lg font-semibold group"
             >
@@ -99,7 +99,7 @@ const Hero = () => {
               onClick={scrollToAbout}
               variant="outline"
               size="lg"
-              className="border-2 border-white text-white hover:bg-white hover:text-[#445744] px-8 py-4 text-lg font-semibold"
+              className="border-2 border-white text-black hover:bg-white hover:text-[#445744] px-8 py-4 text-lg font-semibold"
             >
               Learn More
             </Button>

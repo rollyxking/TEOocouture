@@ -1,101 +1,136 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { Eye, EyeOff, LogIn } from "lucide-react";
+import React, { useState, useEffect } from "react";
 
-const Login = () => {
-  const [showPassword, setShowPassword] = useState(false);
+const InstagramLogin = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [formData, setFormData] = useState({
+    username: "",
+    password: "",
+  });
+
+  // 🔹 Screenshots
+  const screenshots = [
+    { id: 1, image: "/images/screenshot.jpg" },
+    { id: 2, image: "/images/screebshot1.jpg" },
+    { id: 3, image: "/images/screenshot3.jpg" },
+    { id: 4, image: "/images/screenshot4.jpg" },
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % screenshots.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleInputChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Login attempt:", formData);
+  };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F9FAF9] dark:bg-[#2D3F32] px-4">
-      <div className="flex w-full max-w-5xl bg-white dark:bg-[#364C3D] rounded-2xl shadow-xl overflow-hidden border border-[#9FAF8A]/40 dark:border-[#E6BFCB]/30">
+    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center">
+      <div className="flex max-w-5xl w-full justify-center items-center gap-12 px-6">
         
-        {/* Left Side - Image Section */}
-        <div className="hidden md:flex w-1/2 bg-[#E6BFCB] dark:bg-[#2D3F32] items-center justify-center p-6">
-          <img
-            src="https://i.pinimg.com/736x/a6/0a/a6/a60aa6c124908c2bc5d11a5448fe6f11.jpg"
-            alt="Login visual"
-            className="rounded-2xl shadow-lg"
-          />
+        {/* Phone Mockup */}
+        <div className="hidden lg:block relative">
+          <div className="relative w-[380px] h-[580px]">
+            <div className="absolute inset-0 bg-black rounded-3xl p-3 shadow-2xl">
+              <div className="w-full h-full bg-white rounded-2xl overflow-hidden relative">
+                <div className="absolute inset-4 rounded-xl overflow-hidden">
+                  {screenshots.map((screenshot, index) => (
+                    <img
+                      key={screenshot.id}
+                      src={screenshot.image}
+                      alt={`screenshot-${screenshot.id}`}
+                      className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+                        index === currentSlide ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Right Side - Form */}
-        <div className="w-full md:w-1/2 p-8 flex flex-col justify-center">
-          {/* Title */}
-          <h2 className="text-3xl font-bold text-center text-[#364C3D] dark:text-[#E6BFCB]">
-            Welcome Back
-          </h2>
-          <p className="mt-2 text-center text-sm text-[#6B7A6F] dark:text-[#E6BFCB]/80">
-            Log in to continue your journey
-          </p>
-
-          {/* Form */}
-          <form className="mt-8 space-y-6">
-            {/* Email */}
-            <div>
-              <input
-                type="email"
-                placeholder="Email Address"
-                className="mt-1 w-full px-4 py-2 rounded-lg border border-[#9FAF8A] dark:border-[#E6BFCB] 
-                bg-white dark:bg-[#2D3F32] text-[#364C3D] dark:text-[#E6BFCB] 
-                placeholder-[#A0B192] focus:ring-2 focus:ring-[#E6BFCB] 
-                dark:focus:ring-[#9FAF8A] outline-none transition"
-                required
-              />
+        {/* Login Form */}
+        <div className="w-full max-w-sm space-y-5">
+          {/* Main Login Card */}
+          <div className="bg-white border text-[#364C3D] rounded-xl p-10 shadow-md">
+            
+            <div className="text-center mb-8">
+              <h1
+                className="text-5xl font-normal bg-gradient-to-r text-[#364C3D]  bg-clip-text "
+                style={{ fontFamily: "Billabong, cursive" }}
+              >
+                Teocuture
+              </h1>
             </div>
 
-            {/* Password */}
-            <div className="relative">
+            {/* Form */}
+            <form onSubmit={handleSubmit} className="space-y-3">
               <input
-                type={showPassword ? "text" : "password"}
+                type="text"
+                name="username"
+                placeholder="Phone number, username, or email"
+                value={formData.username}
+                onChange={handleInputChange}
+                autoComplete="username"
+                className="w-full px-3 py-3 text-sm bg-gray-100 border text-[#364C3D] rounded-md focus:outline-none focus:ring-2  transition placeholder-gray-500"
+                required
+              />
+              <input
+                type="password"
+                name="password"
                 placeholder="Password"
-                className="w-full px-4 py-2 rounded-lg border border-[#9FAF8A] dark:border-[#E6BFCB] 
-                bg-white dark:bg-[#2D3F32] text-[#364C3D] dark:text-[#E6BFCB] 
-                placeholder-[#A0B192] focus:ring-2 focus:ring-[#E6BFCB] 
-                dark:focus:ring-[#9FAF8A] outline-none transition"
+                value={formData.password}
+                onChange={handleInputChange}
+                autoComplete="current-password"
+                className="w-full px-3 py-3 text-sm bg-gray-100 border text-[#364C3D] rounded-md focus:outline-none focus:ring-2  transition placeholder-gray-500"
                 required
               />
               <button
-                type="button"
-                className="absolute right-3 top-2 text-[#A0B192] dark:text-[#E6BFCB]/70"
-                onClick={() => setShowPassword(!showPassword)}
+                type="submit"
+                className="w-full bg-[#364C3D]  hover:opacity-90 text-white text-sm font-semibold py-2.5 rounded-md transition"
               >
-                {showPassword ? (
-                  <EyeOff className="h-5 w-5" />
-                ) : (
-                  <Eye className="h-5 w-5" />
-                )}
+                Log in
               </button>
+            </form>
+
+            
+
+            
+
+            {/* Forgot Password */}
+            <div className="text-center mt-4">
+              <a href="#" className="text-xs text-[#364C3D] hover:underline">
+                Forgot password?
+              </a>
             </div>
+          </div>
 
-            {/* Submit */}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              type="submit"
-              className="w-full flex items-center justify-center px-4 py-3 
-              bg-[#364C3D] dark:bg-[#E6BFCB] text-white dark:text-[#364C3D] 
-              font-semibold rounded-lg shadow-md hover:bg-[#9FAF8A] 
-              dark:hover:bg-[#2F4033] transition"
-            >
-              <LogIn className="mr-2 h-5 w-5" />
-              Log In
-            </motion.button>
-          </form>
-
-          {/* Footer */}
-          <p className="mt-6 text-center text-sm text-[#6B7A6F] dark:text-[#E6BFCB]/70">
-            Don’t have an account?{" "}
-            <a
-              href="/SignUp"
-              className="font-semibold text-[#364C3D] dark:text-[#E6BFCB] hover:underline"
-            >
-              Create one
-            </a>
-          </p>
+          {/* Sign Up Card */}
+          <div className="bg-white border border-[#364C3D] rounded-xl p-6 text-center shadow-sm">
+            <p className="text-sm text-gray-900">
+              Don’t have an account?{" "}
+              <a href="#" className="text-[#364C3D] font-semibold hover:underline">
+                Sign up
+              </a>
+            </p>
+          </div>
         </div>
       </div>
+
+     
     </div>
   );
 };
 
-export default Login;
+export default InstagramLogin;

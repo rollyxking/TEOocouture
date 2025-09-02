@@ -4,7 +4,7 @@ import ProductCard from './ProductCard';
 import ProductDetail from './ProductDetail';
 import { Product } from '../types';
 import { useStore } from '../store/useStore';
-import { filterAndSortProducts } from '../utils/mockData';
+import { filterAndSortProducts, mockProducts } from '../utils/mockData';
 
 interface ProductGridProps {
   products: Product[];
@@ -48,7 +48,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({ products, title }) => {
   };
 
   return (
-    <section className="py-20 bg-[#E6BFCB] dark:bg-[#364C3D]">
+    <section className="py-20 bg-[#d5d2d3] dark:bg-[#364C3D]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {title && (
           <motion.div
@@ -151,7 +151,12 @@ const ProductGrid: React.FC<ProductGridProps> = ({ products, title }) => {
           onClose={handleCloseDetail}
         />
       )}
+        <section id="products-section">
+        <ProductGrid products={mockProducts} title="Our Collection" />
+      </section>
+ 
     </section>
+    
   );
 };
 

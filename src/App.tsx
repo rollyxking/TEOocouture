@@ -5,8 +5,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-import SignUp  from  "./components/SignUp" ;
+import SignUp from "./components/SignUp";
 import Login from "./components/Loginpage";
+import ProductGrid from "./components/ProductGrid";
 
 const queryClient = new QueryClient();
 
@@ -18,9 +19,9 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/SignUP" element={<SignUp />} />
-          <Route path="/Login" element={<Login />} />
-
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/productgrid" element={<ProductGrid products={[]} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
