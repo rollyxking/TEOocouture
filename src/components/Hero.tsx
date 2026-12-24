@@ -2,13 +2,11 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Star } from 'lucide-react';
 import { Button } from './ui/button';
-import { useNavigate } from 'react-router-dom';
 
 const Hero = () => {
-  const navigate = useNavigate();
 
   const handleShopNow = () => {
-    navigate('/signup'); // Navigate to SignUp page
+    document.querySelector('#products-section')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const scrollToAbout = () => {

@@ -39,7 +39,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }) => {
         <img
           src={product.image}
           alt={product.name}
-          className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+          className="w-full aspect-[3/4] object-cover group-hover:scale-110 transition-transform duration-500"
         />
 
         {/* Quick Actions */}
@@ -93,7 +93,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }) => {
       </div>
 
       {/* Info */}
-      <div className="p-4">
+      <div className="p-3 sm:p-4">
         <div className="text-sm text-[#9FAF8A] uppercase tracking-wide mb-1">
           {product.category}
         </div>
@@ -123,8 +123,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }) => {
 
         {/* Pricing */}
         <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center space-x-2">
-            <span className="text-xl font-bold text-[#2D3F32] dark:text-[#E6BFCB]">
+          <div className="flex flex-wrap items-center gap-x-2">
+            <span className="text-base sm:text-xl font-bold text-[#2D3F32] dark:text-[#E6BFCB]">
               {formatPrice(product.price)}
             </span>
             {product.originalPrice && (

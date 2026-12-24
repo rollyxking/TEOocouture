@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Plus, Minus, ShoppingBag, Trash2 } from 'lucide-react';
 import { useStore } from '../store/useStore';
+import { supabase } from '../lib/supabase';
 
 const Cart = () => {
   const {
@@ -23,6 +24,20 @@ const Cart = () => {
   };
 
   const total = getCartTotal();
+  const [busy, setBusy] = React.useState(false);
+
+  const checkout = async () => {
+    setBusy(true);
+    const { data, error } = await supabase.rpc('place_order', {
+      cart: cartItems.map((i) => ({ id: i.product.id, size: i.selectedSize, quantity: i.quantity })),
+    });
+    setBusy(false);
+    if (error) return window.alert(error.message);
+    clearCart();
+    const lines = data.items.map((i: any) => `${i.quantity} x ${i.name} (${i.size})`).join('\n');
+    const text = `Order #${data.id.slice(0, 8)}\n${lines}\nTotal: ${formatPrice(data.total)}\n${data.customer ?? ''} ${data.address ?? ''}`;
+    window.location.href = `https://wa.me/2348105496665?text=${encodeURIComponent(text)}`;
+  };
 
   return (
     <AnimatePresence>
@@ -183,11 +198,13 @@ const Cart = () => {
                   </span>
                 </div>
                 <motion.button
+                  onClick={checkout}
+                  disabled={busy}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="w-full bg-[#4A5759] text-white py-3 rounded-lg font-semibold hover:bg-[#3b4546]"
                 >
-                  Proceed to Checkout
+                  {busy ? 'Please wait…' : 'Order on WhatsApp'}
                 </motion.button>
                 <motion.button
                   whileHover={{ scale: 1.02 }}

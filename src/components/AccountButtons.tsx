@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { supabase } from "../lib/supabase";
+import { useStore } from "../store/useStore";
 
 export default function AccountButtons() {
   const navigate = useNavigate();
@@ -9,9 +10,10 @@ export default function AccountButtons() {
 
   if (!user) return <button className={cls} onClick={() => navigate("/login")}>Log in</button>;
   return (
-    <div className="flex gap-2">
+    <div className="flex flex-wrap gap-2">
+      <button className={cls} onClick={() => navigate("/account")}>Account</button>
       {isAdmin && <button className={cls} onClick={() => navigate("/admin")}>Admin</button>}
-      <button className={cls} onClick={() => supabase.auth.signOut()}>Log out</button>
+      <button className={cls} onClick={() => { useStore.getState().clearCart(); supabase.auth.signOut(); }}>Log out</button>
     </div>
   );
 }

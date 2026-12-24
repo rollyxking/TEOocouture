@@ -133,7 +133,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({ products, title }) => {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"
+            className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-8"
           >
             {filteredProducts.map((product) => (
               <motion.div key={product.id} variants={item}>

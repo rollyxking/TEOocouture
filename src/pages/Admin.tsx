@@ -144,7 +144,7 @@ export default function Admin() {
 
         <h2 className="text-xl font-bold mt-8 mb-3">All products ({list.length})</h2>
         {list.map((p) => (
-          <div key={p.id} className="flex items-center gap-3 bg-white border-b p-3">
+          <div key={p.id} className="flex flex-wrap items-center gap-3 bg-white border-b p-3">
             <img src={p.images[0] ?? "/placeholder.svg"} alt="" className="h-12 w-12 object-cover rounded" />
             <span className="flex-1">{p.name}{!p.published && " (draft)"}</span>
             <span>₦{Number(p.sale_price ?? p.regular_price).toLocaleString()}</span>

@@ -5,8 +5,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-import SignUp from "./components/SignUp";
-import Login from "./components/Loginpage";
+import Auth from "./pages/Auth";
+import Confirmed from "./pages/Confirmed";
+import ResetPassword from "./pages/ResetPassword";
+import Account from "./pages/Account";
+import RequireAuth from "./components/RequireAuth";
 import Admin from "./pages/Admin";
 
 const queryClient = new QueryClient();
@@ -18,10 +21,15 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/admin" element={<Admin />} />
+          <Route path="/login" element={<Auth key="login" />} />
+          <Route path="/signup" element={<Auth key="signup" signup />} />
+          <Route path="/confirmed" element={<Confirmed />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route element={<RequireAuth />}>
+            <Route path="/" element={<Index />} />
+            <Route path="/account" element={<Account />} />
+            <Route path="/admin" element={<Admin />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

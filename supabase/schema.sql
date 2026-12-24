@@ -27,4 +27,5 @@ create policy "admin writes" on public.products for all using (public.is_admin()
 insert into storage.buckets (id, name, public) values ('products', 'products', true);
 create policy "admin uploads" on storage.objects for insert with check (bucket_id = 'products' and public.is_admin());
 
-
+-- After you sign up on the site, run this once with your email:
+-- insert into public.admins select id from auth.users where email = 'you@example.com';
